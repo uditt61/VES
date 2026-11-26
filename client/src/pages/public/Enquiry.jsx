@@ -20,6 +20,7 @@ import api from '../../services/api.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { SEOHead } from '../../components/common/SEOHead.jsx';
 import { PAGE_SEO, buildBreadcrumbJsonLd } from '../../utils/seoData.js';
+import { trackEvent } from '../../utils/analytics.js';
 
 const fullEnquirySchema = z.object({
   // Student Info
@@ -152,6 +153,11 @@ export const Enquiry = () => {
 
       if (response.data?.success) {
         setSubmittedData(response.data.data);
+        trackEvent('generate_lead', {
+          form_location: 'admission_enquiry_page',
+          admission_session: data.admissionSession,
+          study_mode: data.mode,
+        });
         showToast('Enquiry registered successfully!', 'success');
         reset();
       }

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext.jsx';
 import { SEOHead } from '../../components/common/SEOHead.jsx';
+import { trackEvent } from '../../utils/analytics.js';
 import {
   PAGE_SEO,
   localBusinessJsonLd,
@@ -64,6 +65,9 @@ export const Contact = () => {
       return;
     }
     setFormSubmitted(true);
+    trackEvent('contact_form_submit', {
+      form_location: 'contact_page',
+    });
     showToast(
       'Your message has been received! Our counsellor will call you shortly.',
       'success'

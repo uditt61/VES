@@ -37,11 +37,13 @@ import { AdminUserManager } from './pages/admin/AdminUserManager.jsx';
 import { AuditLogViewer } from './pages/admin/AuditLogViewer.jsx';
 
 import { ScrollToTop } from './components/common/ScrollToTop.jsx';
+import { GoogleAnalytics } from './components/common/GoogleAnalytics.jsx';
 
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <GoogleAnalytics />
       <ToastProvider>
         <AuthProvider>
           <Routes>
